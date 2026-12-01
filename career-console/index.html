@@ -39,9 +39,16 @@
     --sky-soft: #e8efff;
     --violet: #7b5cff;
     --violet-soft: #f0ebff;
-    --sakura: #eb4d8a;
-    --mint: #00b89c;
+    --sakura: #db2777;
+    --iv-3: #9d174d;
+    --iv-2: #db2777;
+    --iv-1: #f472b6;
+    --iv-wait: #f9a8d4;
+    --as-exam: #0d9488;
+    --as-test: #2dd4bf;
+    --mint: #0d9488;
     --gold: #f59e0b;
+    --withdrawn: #c26d2d;
     --danger: #e53e5c;
     --success: #10b981;
 
@@ -435,8 +442,8 @@
   /* ── 4. Vibrant Anime HUD KPI Cards (Click to Quick-Filter!) ────── */
   .stat-row {
     display: grid;
-    grid-template-columns: 1.25fr repeat(4, 1fr);
-    gap: 13px;
+    grid-template-columns: 1.2fr repeat(5, 1fr);
+    gap: 12px;
     margin-bottom: 16px;
   }
   .stat {
@@ -455,6 +462,7 @@
   .stat:nth-child(3) { animation-delay: 0.08s; }
   .stat:nth-child(4) { animation-delay: 0.12s; }
   .stat:nth-child(5) { animation-delay: 0.16s; }
+  .stat:nth-child(6) { animation-delay: 0.20s; }
   .stat:hover {
     transform: translateY(-4px) scale(1.015);
     border-color: var(--stage-color);
@@ -490,10 +498,11 @@
     transform: rotate(36deg) scale(1.15);
   }
   .stat:nth-child(1) { --stage-color: var(--sky); }
-  .stat:nth-child(2) { --stage-color: var(--coral); }
+  .stat:nth-child(2) { --stage-color: var(--iv-2); }
   .stat:nth-child(3) { --stage-color: var(--violet); }
-  .stat:nth-child(4) { --stage-color: var(--danger); }
-  .stat:nth-child(5) { --stage-color: #7c85a6; }
+  .stat:nth-child(4) { --stage-color: var(--withdrawn); }
+  .stat:nth-child(5) { --stage-color: var(--danger); }
+  .stat:nth-child(6) { --stage-color: #7c85a6; }
 
   .stat .num {
     color: var(--ink) !important;
@@ -537,16 +546,17 @@
   }
   .lg-dot { width: 9px; height: 9px; border-radius: 50%; border: 0 !important; }
   .lg-item:nth-child(1) .lg-dot { background: var(--gold) !important; box-shadow: 0 0 8px rgba(245, 158, 11, 0.55); }
-  .lg-item:nth-child(2) .lg-dot,
-  .lg-item:nth-child(3) .lg-dot,
-  .lg-item:nth-child(4) .lg-dot,
-  .lg-item:nth-child(7) .lg-dot { background: var(--sakura) !important; }
-  .lg-item:nth-child(5) .lg-dot,
-  .lg-item:nth-child(6) .lg-dot { background: var(--mint) !important; }
+  .lg-item:nth-child(2) .lg-dot { background: var(--iv-3) !important; box-shadow: 0 0 6px rgba(157, 23, 77, 0.42); }
+  .lg-item:nth-child(3) .lg-dot { background: var(--iv-2) !important; }
+  .lg-item:nth-child(4) .lg-dot { background: var(--iv-1) !important; }
+  .lg-item:nth-child(5) .lg-dot { background: var(--as-exam) !important; }
+  .lg-item:nth-child(6) .lg-dot { background: var(--as-test) !important; }
+  .lg-item:nth-child(7) .lg-dot { background: var(--iv-wait) !important; box-shadow: inset 0 0 0 1px rgba(219, 39, 119, 0.45); }
   .lg-item:nth-child(8) .lg-dot { background: var(--sky) !important; }
   .lg-item:nth-child(9) .lg-dot { background: #8d96b3 !important; }
   .lg-item:nth-child(10) .lg-dot { background: #b1b7cb !important; }
-  .lg-item:nth-child(11) .lg-dot { background: var(--danger) !important; }
+  .lg-item:nth-child(11) .lg-dot { background: var(--withdrawn) !important; }
+  .lg-item:nth-child(12) .lg-dot { background: var(--danger) !important; }
 
   #page-jobs [hidden] { display: none !important; }
   .job-filters {
@@ -690,10 +700,17 @@
     background: var(--row-accent);
   }
   tbody tr.status-offer { --row-accent: var(--gold); }
-  tbody tr.status-interview { --row-accent: var(--sakura); }
-  tbody tr.status-assessment { --row-accent: var(--mint); }
+  tbody tr.status-interview { --row-accent: var(--iv-2); }
+  tbody tr[data-tier="interview-3"] { --row-accent: var(--iv-3); }
+  tbody tr[data-tier="interview-2"] { --row-accent: var(--iv-2); }
+  tbody tr[data-tier="interview-1"] { --row-accent: var(--iv-1); }
+  tbody tr[data-tier="interview-wait"] { --row-accent: var(--iv-wait); }
+  tbody tr.status-assessment { --row-accent: var(--as-exam); }
+  tbody tr[data-tier="assessment-exam"] { --row-accent: var(--as-exam); }
+  tbody tr[data-tier="assessment-test"] { --row-accent: var(--as-test); }
   tbody tr.status-applied { --row-accent: var(--sky); }
   tbody tr.status-pending { --row-accent: #959eb8; }
+  tbody tr.status-withdrawn { --row-accent: var(--withdrawn); opacity: 0.80; }
   tbody tr.status-ended { --row-accent: var(--danger); opacity: 0.66; }
   tbody tr.status-skip { --row-accent: #b3b9cc; opacity: 0.56; }
 
@@ -723,10 +740,17 @@
     line-height: 1.25;
   }
   .status-offer .badge { --badge-color: var(--gold); box-shadow: 0 3px 10px rgba(245, 158, 11, 0.22); }
-  .status-interview .badge { --badge-color: var(--sakura); }
-  .status-assessment .badge { --badge-color: var(--mint); }
+  .status-interview .badge { --badge-color: var(--iv-2); }
+  tr[data-tier="interview-3"] .badge { --badge-color: var(--iv-3); background: rgba(157, 23, 77, 0.14) !important; box-shadow: 0 2px 8px rgba(157, 23, 77, 0.14); }
+  tr[data-tier="interview-2"] .badge { --badge-color: var(--iv-2); }
+  tr[data-tier="interview-1"] .badge { --badge-color: var(--iv-1); color: #b82d6b !important; }
+  tr[data-tier="interview-wait"] .badge { --badge-color: var(--iv-wait); color: #be3b7a !important; background: #fff1f7 !important; border-color: rgba(244, 114, 182, 0.45) !important; }
+  .status-assessment .badge { --badge-color: var(--as-exam); }
+  tr[data-tier="assessment-exam"] .badge { --badge-color: var(--as-exam); }
+  tr[data-tier="assessment-test"] .badge { --badge-color: var(--as-test); color: #0f766e !important; }
   .status-applied .badge { --badge-color: var(--sky); }
   .status-pending .badge { --badge-color: #7d86a3; }
+  .status-withdrawn .badge { --badge-color: var(--withdrawn); }
   .status-ended .badge { --badge-color: var(--danger); }
   .status-skip .badge { --badge-color: #8c93ab; }
 
@@ -852,9 +876,18 @@
     font-weight: 800;
   }
   .mobile-company-item[data-stage="offer"] { --stage-color: var(--gold); }
-  .mobile-company-item[data-stage="interview"] { --stage-color: var(--sakura); }
-  .mobile-company-item[data-stage="assessment"] { --stage-color: var(--mint); }
+  .mobile-company-item[data-stage="interview"] { --stage-color: var(--iv-2); }
+  .mobile-company-item[data-tier="interview-3"] { --stage-color: var(--iv-3); }
+  .mobile-company-item[data-tier="interview-2"] { --stage-color: var(--iv-2); }
+  .mobile-company-item[data-tier="interview-1"] { --stage-color: var(--iv-1); }
+  .mobile-company-item[data-tier="interview-wait"] { --stage-color: var(--iv-wait); }
+  .mobile-company-item[data-tier="interview-wait"] .mobile-company-stage { color: #be3b7a; border-color: rgba(244, 114, 182, 0.48); background: #fff1f7; }
+  .mobile-company-item[data-stage="assessment"] { --stage-color: var(--as-exam); }
+  .mobile-company-item[data-tier="assessment-exam"] { --stage-color: var(--as-exam); }
+  .mobile-company-item[data-tier="assessment-test"] { --stage-color: var(--as-test); }
+  .mobile-company-item[data-tier="assessment-test"] .mobile-company-stage { color: #0f766e; }
   .mobile-company-item[data-stage="applied"] { --stage-color: var(--sky); }
+  .mobile-company-item[data-stage="withdrawn"] { --stage-color: var(--withdrawn); opacity: 0.84; }
   .mobile-company-item[data-stage="ended"] { --stage-color: var(--danger); opacity: 0.72; }
   .mobile-company-item[data-stage="skip"] { --stage-color: #9ba3bd; opacity: 0.62; }
 
@@ -1108,21 +1141,21 @@
     .tab { padding: 7px 13px; font-size: 12.5px; }
 
     .page { padding: 14px 12px 68px; }
-    /* 2 featured + 3 compact Bento KPI grid */
+    /* 2 featured + 4 compact Bento KPI grid */
     .stat-row {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
       margin-bottom: 13px;
     }
     .stat {
-      grid-column: span 2;
-      padding: 10px 8px 9px;
-      border-radius: 13px;
+      grid-column: span 1;
+      padding: 10px 4px 9px;
+      border-radius: 12px;
       text-align: center;
     }
     .stat:nth-child(1),
     .stat:nth-child(2) {
-      grid-column: span 3;
+      grid-column: span 2;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -1202,10 +1235,11 @@
     <div class="stat"><div class="num" style="color:#2E7D32">15</div><div class="lbl">推进中</div></div>
     <div class="stat"><div class="num" style="color:#0D3D0D">4</div><div class="lbl">面试中</div></div>
     <div class="stat"><div class="num" style="color:#374151">14</div><div class="lbl">待投递</div></div>
-    <div class="stat"><div class="num" style="color:#8B1A1A">1</div><div class="lbl">终止</div></div>
+    <div class="stat"><div class="num" style="color:#C26D2D">0</div><div class="lbl">主动放弃</div></div>
+    <div class="stat"><div class="num" style="color:#8B1A1A">1</div><div class="lbl">挂掉/终止</div></div>
     <div class="stat"><div class="num" style="color:#4B5563">9</div><div class="lbl">不投</div></div>
   </div>
-  <div class="legend"><span class="lg-item"><span class="lg-dot" style="background:#FFE9A8;border:1px solid #F0B429"></span>Offer</span><span class="lg-item"><span class="lg-dot" style="background:#85BF64;border:1px solid #2E7D32"></span>三面</span><span class="lg-item"><span class="lg-dot" style="background:#81C784;border:1px solid #4CAF50"></span>二面</span><span class="lg-item"><span class="lg-dot" style="background:#A5D6A7;border:1px solid #66BB6A"></span>一面</span><span class="lg-item"><span class="lg-dot" style="background:#C8E6C9;border:1px solid #81C784"></span>已笔试</span><span class="lg-item"><span class="lg-dot" style="background:#E8F5E9;border:1px solid #A5D6A7"></span>已测评</span><span class="lg-item"><span class="lg-dot" style="background:#E3F2DA;border:1px solid #A5D6A7"></span>待面试</span><span class="lg-item"><span class="lg-dot" style="background:#EDF7E8;border:1px solid #C8E6C9"></span>已投</span><span class="lg-item"><span class="lg-dot" style="background:#FFFFFF;border:1px solid #D1D5DB"></span>待投递</span><span class="lg-item"><span class="lg-dot" style="background:#E5E7EB;border:1px solid #9CA3AF"></span>不投</span><span class="lg-item"><span class="lg-dot" style="background:#FBD3D4;border:1px solid #EF9A9A"></span>流程终止</span></div>
+  <div class="legend"><span class="lg-item"><span class="lg-dot" style="background:#FFE9A8;border:1px solid #F0B429"></span>Offer</span><span class="lg-item"><span class="lg-dot" style="background:#85BF64;border:1px solid #2E7D32"></span>三面</span><span class="lg-item"><span class="lg-dot" style="background:#81C784;border:1px solid #4CAF50"></span>二面</span><span class="lg-item"><span class="lg-dot" style="background:#A5D6A7;border:1px solid #66BB6A"></span>一面</span><span class="lg-item"><span class="lg-dot" style="background:#C8E6C9;border:1px solid #81C784"></span>已笔试</span><span class="lg-item"><span class="lg-dot" style="background:#E8F5E9;border:1px solid #A5D6A7"></span>已测评</span><span class="lg-item"><span class="lg-dot" style="background:#E3F2DA;border:1px solid #A5D6A7"></span>待面试</span><span class="lg-item"><span class="lg-dot" style="background:#EDF7E8;border:1px solid #C8E6C9"></span>已投</span><span class="lg-item"><span class="lg-dot" style="background:#FFFFFF;border:1px solid #D1D5DB"></span>待投递</span><span class="lg-item"><span class="lg-dot" style="background:#E5E7EB;border:1px solid #9CA3AF"></span>不投</span><span class="lg-item"><span class="lg-dot" style="background:#FDE6CE;border:1px solid #C26D2D"></span>主动放弃</span><span class="lg-item"><span class="lg-dot" style="background:#FBD3D4;border:1px solid #EF9A9A"></span>挂掉/终止</span></div>
   <form id="job-filters" class="job-filters" aria-label="公司筛选" novalidate>
     <div class="job-filter-fields">
       <div class="job-filter-field">
@@ -1217,7 +1251,8 @@
           <option value="assessment">笔试 / 测评</option>
           <option value="interview">面试中</option>
           <option value="offer">Offer</option>
-          <option value="ended">流程终止</option>
+          <option value="withdrawn">主动放弃</option>
+          <option value="ended">挂掉 / 流程终止</option>
           <option value="skip">不投</option>
         </select>
       </div>
@@ -1966,7 +2001,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 function jobProgressScore(row) {
   const stage = row.dataset.stage;
   const label = row.querySelector('.badge')?.textContent || '';
-  const weights = { offer: 100, interview: 70, assessment: 50, applied: 30, pending: 20, ended: 10, skip: 0 };
+  const weights = { offer: 100, interview: 70, assessment: 50, applied: 30, pending: 20, withdrawn: 14, ended: 10, skip: 0 };
   if (stage !== 'interview') return weights[stage] ?? 0;
   if (/主管面|HR面|终面/.test(label)) return 74;
   if (/三面|综合素质面/.test(label)) return 73;
@@ -1993,6 +2028,7 @@ function renderMobileRanking() {
     const item = document.createElement('button');
     item.className = 'mobile-company-item';
     item.dataset.stage = stage;
+    item.dataset.tier = row.dataset.tier || stage;
     item.setAttribute('aria-label', `查看 ${company} ${role} 的完整信息`);
     item.innerHTML = `
       <span class="mobile-company-rank">${String(index + 1).padStart(2, '0')}</span>
@@ -2084,38 +2120,57 @@ function initializeJobFilters() {
 function enhanceDashboard() {
   const stageFor = (label) => {
     const value = (label || '').trim();
-    if (/流程终止|感谢信|主动放弃/.test(value)) return 'ended';
+    if (/主动放弃|本人退出/.test(value)) return 'withdrawn';
+    if (/流程终止|感谢信/.test(value)) return 'ended';
     if (value.includes('Offer')) return 'offer';
     if (value === '面试' || ['座谈', '主管面', '线下面', '一面', '二面', '三面', '待面试', '综合素质面', 'AI面', '已面试', 'HR面', '终面'].some(x => value.includes(x))) return 'interview';
     if (['笔试', '测评', '机考', '在线初评'].some(x => value.includes(x))) return 'assessment';
     if (value.startsWith('投递') || value === '已投' || value.includes('已投递')) return 'applied';
-    if (value.includes('流程终止')) return 'ended';
     if (value === '不投') return 'skip';
     return 'pending';
   };
 
-  const counts = { active: 0, interview: 0, pending: 0, ended: 0, skip: 0 };
+  const tierFor = (stage, label) => {
+    const value = (label || '').trim();
+    if (stage === 'interview') {
+      if (/待面试|待一面|待二面|待座谈/.test(value)) return 'interview-wait';
+      if (/主管面|HR面|终面|三面|综合素质面|座谈/.test(value)) return 'interview-3';
+      if (/二面/.test(value)) return 'interview-2';
+      return 'interview-1';
+    }
+    if (stage === 'assessment') {
+      if (/笔试|机考/.test(value)) return 'assessment-exam';
+      return 'assessment-test';
+    }
+    return stage;
+  };
+
+  const counts = { active: 0, interview: 0, pending: 0, withdrawn: 0, ended: 0, skip: 0 };
   document.querySelectorAll('#page-jobs tbody tr').forEach(row => {
     const badge = row.querySelector('.badge');
-    const stage = stageFor(badge ? badge.textContent : '');
+    const labelText = badge ? badge.textContent : '';
+    const stage = stageFor(labelText);
+    const tier = tierFor(stage, labelText);
     row.style.removeProperty('background');
     row.classList.add('status-' + stage);
     row.dataset.stage = stage;
+    row.dataset.tier = tier;
     row.dataset.appliedDate = JobFilters.extractAppliedDate(row.cells[3].innerHTML, row.closest('table').dataset.applicationYear);
     if (['applied', 'assessment', 'interview', 'offer'].includes(stage)) counts.active++;
     if (stage === 'interview') counts.interview++;
     if (stage === 'pending') counts.pending++;
+    if (stage === 'withdrawn') counts.withdrawn++;
     if (stage === 'ended') counts.ended++;
     if (stage === 'skip') counts.skip++;
   });
 
-  const totals = [counts.active, counts.interview, counts.pending, counts.ended, counts.skip];
+  const totals = [counts.active, counts.interview, counts.pending, counts.withdrawn, counts.ended, counts.skip];
   document.querySelectorAll('#page-jobs .stat .num').forEach((node, index) => {
     if (totals[index] !== undefined) node.textContent = totals[index];
   });
 
   const metaSpans = document.querySelectorAll('.header-meta span');
-  if (metaSpans.length >= 1) metaSpans[0].textContent = (counts.active + counts.pending + counts.ended + counts.skip) + ' 家目标公司';
+  if (metaSpans.length >= 1) metaSpans[0].textContent = (counts.active + counts.pending + counts.withdrawn + counts.ended + counts.skip) + ' 家目标公司';
 
   document.querySelectorAll('button').forEach(button => {
     if (!button.getAttribute('type')) button.setAttribute('type', 'button');
@@ -2170,10 +2225,10 @@ enhanceDashboard();
   }
 
   /* Clicking KPI cards smoothly filters by stage (click again to reset) */
-  const statStages = ['', 'interview', 'pending', 'ended', 'skip'];
+  const statStages = ['', 'interview', 'pending', 'withdrawn', 'ended', 'skip'];
   const statCards = document.querySelectorAll('#page-jobs .stat');
   const stageSelect = document.getElementById('job-filter-stage');
-  if (stageSelect && statCards.length === 5) {
+  if (stageSelect && statCards.length === 6) {
     const syncStatHighlight = () => {
       const cur = stageSelect.value;
       statCards.forEach((card, i) => {
