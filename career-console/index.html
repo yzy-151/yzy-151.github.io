@@ -48,6 +48,8 @@
     --as-test: #2dd4bf;
     --mint: #0d9488;
     --gold: #f59e0b;
+    --salary-gold: #d49a3a;
+    --salary-ink: #7c500c;
     --withdrawn: #c26d2d;
     --danger: #e53e5c;
     --success: #10b981;
@@ -701,6 +703,7 @@
   }
   tbody tr.status-offer { --row-accent: var(--gold); }
   tbody tr.status-interview { --row-accent: var(--iv-2); }
+  tbody tr[data-tier="salary-negotiation"] { --row-accent: var(--salary-gold); }
   tbody tr[data-tier="interview-3"] { --row-accent: var(--iv-3); }
   tbody tr[data-tier="interview-2"] { --row-accent: var(--iv-2); }
   tbody tr[data-tier="interview-1"] { --row-accent: var(--iv-1); }
@@ -741,6 +744,7 @@
   }
   .status-offer .badge { --badge-color: var(--gold); box-shadow: 0 3px 10px rgba(245, 158, 11, 0.22); }
   .status-interview .badge { --badge-color: var(--iv-2); }
+  tr[data-tier="salary-negotiation"] .badge { --badge-color: var(--salary-gold); color: var(--salary-ink) !important; }
   tr[data-tier="interview-3"] .badge { --badge-color: var(--iv-3); background: rgba(157, 23, 77, 0.14) !important; box-shadow: 0 2px 8px rgba(157, 23, 77, 0.14); }
   tr[data-tier="interview-2"] .badge { --badge-color: var(--iv-2); }
   tr[data-tier="interview-1"] .badge { --badge-color: var(--iv-1); color: #b82d6b !important; }
@@ -877,6 +881,8 @@
   }
   .mobile-company-item[data-stage="offer"] { --stage-color: var(--gold); }
   .mobile-company-item[data-stage="interview"] { --stage-color: var(--iv-2); }
+  .mobile-company-item[data-tier="salary-negotiation"] { --stage-color: var(--salary-gold); }
+  .mobile-company-item[data-tier="salary-negotiation"] .mobile-company-stage { color: var(--salary-ink); }
   .mobile-company-item[data-tier="interview-3"] { --stage-color: var(--iv-3); }
   .mobile-company-item[data-tier="interview-2"] { --stage-color: var(--iv-2); }
   .mobile-company-item[data-tier="interview-1"] { --stage-color: var(--iv-1); }
@@ -2135,7 +2141,8 @@ function enhanceDashboard() {
     const value = (label || '').trim();
     if (stage === 'interview') {
       if (/待面试|待一面|待二面|待座谈/.test(value)) return 'interview-wait';
-      if (/谈薪|主管面|HR面|终面|三面|综合(?:素质)?面|座谈/.test(value)) return 'interview-3';
+      if (value === '谈薪') return 'salary-negotiation';
+      if (/主管面|HR面|终面|三面|综合(?:素质)?面|座谈/.test(value)) return 'interview-3';
       if (/二面/.test(value)) return 'interview-2';
       return 'interview-1';
     }
