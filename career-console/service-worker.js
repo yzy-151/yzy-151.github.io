@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'career-console-v219';
+const CACHE_VERSION = 'career-console-v220';
 const APP_SHELL = [
   './',
   './index.html',
